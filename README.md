@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shoex - Shoe Store Inventory Management System
 
-## Getting Started
+**Shoex** adalah aplikasi berbasis web premium untuk manajemen inventaris toko sepatu. Aplikasi ini dirancang dengan antarmuka modern bernuansa gelap (*dark mode*) yang responsif, dilengkapi dengan sistem autentikasi pengguna, manajemen stok kritis, pencatatan transaksi barang masuk & keluar, pelaporan laba rugi otomatis, serta konfigurasi data referensi melalui integrasi basis data MySQL.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Fitur Utama
+
+- **Dashboard Ringkasan Real-Time**: Menampilkan nilai barang masuk, nilai barang keluar, estimasi total nilai stok, transaksi tertunda, serta peringatan stok kritis secara instan.
+- **Pencatatan Barang Masuk (Inbound)**: Form pencatatan stok baru yang masuk dari supplier dengan otomatisasi penambahan nilai stok fisik barang.
+- **Pencatatan Barang Keluar (Outbound)**: Form pencatatan penjualan atau mutasi barang keluar dengan proteksi sisa kuantitas stok saat ini.
+- **Sistem Filter Dinamis & Multi-Kriteria**: Penyaringan data transaksi dan stok berdasarkan pencarian teks, supplier, dan kategori produk.
+- **Laporan Laba Rugi & HPP**: Akumulasi total transaksi masuk, keluar, Harga Pokok Penjualan (HPP), serta Laba Kotor yang disajikan secara akurat sesuai periode tanggal dengan fitur cetak dan ekspor format CSV.
+- **Pusat Pengaturan Terintegrasi**:
+  - **Profil**: Mengubah identitas pengguna dan pembaruan password.
+  - **Info Toko**: Mengelola informasi umum outlet toko sepatu.
+  - **Manajemen Pengguna**: Operasi CRUD akun pengguna sistem (Admin, Gudang, Kasir).
+  - **Kategori & Supplier**: Kelola referensi data kategori produk sepatu dan jaringan supplier.
+
+---
+
+## 🛠️ Stack Teknologi
+
+- **Frontend Framework**: Next.js 16 (App Router)
+- **Library & UI**: React 19, TailwindCSS, PostCSS
+- **Database**: MySQL (Koneksi melalui driver `mysql2`)
+- **Bahasa Pemrograman**: TypeScript
+
+---
+
+## 📦 Panduan Instalasi & Pengaturan Lokal
+
+### ⚡ Instalasi Otomatis (Rekomendasi - Windows)
+
+Skrip `setup.bat` akan secara otomatis melakukan:
+1. Menginstal dependensi NPM (`npm install`).
+2. Membuat file `.env` berisi URL koneksi database lokal.
+3. **Membuat database `db_inventaris_sepatu` di MySQL server Anda secara otomatis.**
+4. **Membuat tabel dan memasukkan data seed awal (10 produk sepatu, riwayat transaksi masuk/keluar, akun demo) secara otomatis.**
+
+Cukup salin dan jalankan perintah di bawah ini pada Command Prompt (CMD) Anda:
+
+```cmd
+git clone https://github.com/username/inventaris_toko_sepatu.git
+cd inventaris_toko_sepatu
+setup.bat
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Atau Anda juga bisa langsung **mengklik dua kali file `setup.bat`** di dalam folder hasil kloning untuk menjalankannya.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🛠️ Instalasi Manual (Langkah-demi-Langkah)
 
-## Learn More
+#### 1. Prasyarat
+Pastikan tools berikut sudah terpasang:
+- Node.js (v18 ke atas disarankan)
+- MySQL Server (Laragon / XAMPP / MySQL installer lokal)
 
-To learn more about Next.js, take a look at the following resources:
+#### 2. Kloning & Install Dependensi
+Salin dan jalankan perintah ini berurutan:
+```bash
+git clone https://github.com/username/inventaris_toko_sepatu.git
+cd inventaris_toko_sepatu
+npm install
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### 3. Setup Database Manual
+1. Buat database baru bernama `db_inventaris_sepatu`.
+2. Impor file skema dan data awal menggunakan perintah berikut:
+   ```cmd
+   mysql -u root db_inventaris_sepatu < inventaris_sepatu.sql
+   ```
+3. Buat file `.env` di root folder proyek dan isi dengan string koneksi database Anda:
+   ```env
+   DATABASE_URL=mysql://root@127.0.0.1:3306/db_inventaris_sepatu
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+#### 4. Jalankan Aplikasi
+```bash
+npm run dev
+```
+Aplikasi sekarang dapat diakses secara lokal di [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔑 Akun Demo Pengujian
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Anda dapat menggunakan salah satu dari kredensial bawaan berikut untuk langsung menguji fungsi sistem:
+
+| Peran (Role) | Email / Username | Password |
+| :--- | :--- | :--- |
+| **Admin** | `maita@sepatu.id` | `maita123` |
+| **Petugas Gudang** | `reza@sepatu.id` | `reza123` |
+| **Kasir** | `siti@sepatu.id` | `siti123` |
